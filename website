@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for proper rendering and responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to our school website">
+    <title>Excel Academy - Your School Website</title>
+
+    <!-- Internal CSS Styling -->
+    <style>
+        /* ==================== GENERAL STYLES ==================== */
+        
+        /* Reset default styles and set base properties */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling with simple color theme */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* Container for consistent max-width and centering */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ==================== HEADER & NAVIGATION ==================== */
+
+        /* Header styling with blue background */
+        header {
+            background: linear-gradient(135deg, #0066cc, #0052a3);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Header container flex layout */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* School name (logo) styling */
+        .school-name {
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        /* Navigation menu styling */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        /* Navigation links */
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        /* Hover effect on navigation links */
+        nav a:hover {
+            color: #ffeb3b;
+            border-bottom: 2px solid #ffeb3b;
+        }
+
+        /* Mobile menu button (hamburger) - hidden by default */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        /* ==================== SECTIONS ==================== */
+
+        /* General section styling */
+        section {
+            padding: 60px 0;
+            scroll-margin-top: 80px;
+        }
+
+        /* Home section with background image */
+        #home {
+            background: linear-gradient(rgba(0, 102, 204, 0.7), rgba(0, 82, 163, 0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23e3f2fd" width="1200" height="400"/><circle cx="100" cy="100" r="60" fill="%230066cc" opacity="0.1"/><circle cx="1100" cy="300" r="80" fill="%230066cc" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Home content styling */
+        .home-content {
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        /* Welcome heading */
+        .home-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Welcome message paragraph */
+        .home-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Interactive button styling */
+        .welcome-btn {
+            background-color: #ffeb3b;
+            color: #0066cc;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Button hover effect */
+        .welcome-btn:hover {
+            background-color: #fdd835;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Alert message styling */
+        .alert-message {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #0066cc;
+            padding: 15px 30px;
+            border-radius: 5px;
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+            animation: slideDown 0.5s ease;
+        }
+
+        /* Animation for alert message */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About section styling */
+        #about {
+            background-color: white;
+        }
+
+        /* General section heading styling */
+        h2 {
+            font-size: 36px;
+            color: #0066cc;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 15px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* About content paragraph */
+        .about-content {
+            background-color: #f4f4f4;
+            padding: 20px;
+            border-radius: 8px;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Courses section styling */
+        #courses {
+            background-color: #f9f9f9;
+        }
+
+        /* Courses container - grid layout */
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* Individual course card styling */
+        .course-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #0066cc;
+        }
+
+        /* Course card hover effect */
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 102, 204, 0.2);
+        }
+
+        /* Course card heading */
+        .course-card h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        /* Course card description */
+        .course-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact section styling */
+        #contact {
+            background-color: white;
+        }
+
+        /* Contact form container */
+        .contact-form {
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form group styling (wrapper for each form field) */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        /* Form label styling */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        /* Form input and textarea styling */
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        /* Input focus state */
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 5px rgba(0, 102, 204, 0.2);
+        }
+
+        /* Textarea specific styling */
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Submit button styling */
+        .submit-btn {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        /* Submit button hover effect */
+        .submit-btn:hover {
+            background-color: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Error message styling */
+        .error-message {
+            color: #d32f2f;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Success message styling */
+        .success-message {
+            background-color: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.5s ease;
+        }
+
+        /* ==================== FOOTER ==================== */
+
+        footer {
+            background-color: #0066cc;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== RESPONSIVE DESIGN (MOBILE) ==================== */
+
+        /* Media query for tablets and smaller devices */
+        @media (max-width: 768px) {
+            /* Show mobile menu button */
+            .menu-btn {
+                display: block;
+            }
+
+            /* Hide navigation menu by default on mobile */
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                left: 0;
+                flex-direction: column;
+                background-color: #0052a3;
+                padding: 20px;
+                gap: 15px;
+                border-bottom: 2px solid #ffeb3b;
+            }
+
+            /* Show navigation menu when active */
+            nav ul.active {
+                display: flex;
+            }
+
+            /* Adjust navigation links on mobile */
+            nav a {
+                padding: 10px 0;
+            }
+
+            /* Home section heading on mobile */
+            .home-content h1 {
+                font-size: 32px;
+            }
+
+            /* Home section paragraph on mobile */
+            .home-content p {
+                font-size: 16px;
+            }
+
+            /* Section heading on mobile */
+            h2 {
+                font-size: 28px;
+            }
+
+            /* Course cards grid on mobile */
+            .courses-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            /* Contact form on mobile */
+            .contact-form {
+                padding: 20px;
+            }
+
+            /* Reduce padding for sections on mobile */
+            section {
+                padding: 40px 0;
+            }
+
+            /* Adjust home section height on mobile */
+            #home {
+                min-height: 350px;
+            }
+        }
+
+        /* Media query for very small devices */
+        @media (max-width: 480px) {
+            .home-content h1 {
+                font-size: 24px;
+            }
+
+            .school-name {
+                font-size: 20px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .submit-btn,
+            .welcome-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <!-- School name/logo -->
+                <div class="school-name">📚 Excel Academy</div>
+                
+                <!-- Navigation menu -->
+                <nav>
+                    <!-- Mobile menu button (hamburger) -->
+                    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu">
+                        ☰
+                    </button>
+                    
+                    <!-- Navigation links -->
+                    <ul id="navMenu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+        <!-- HOME SECTION -->
+        <section id="home">
+            <div class="container">
+                <div class="home-content">
+                    <h1>Welcome to Excel Academy</h1>
+                    <p>Empowering students through quality education and innovative learning</p>
+                    
+                    <!-- Interactive button -->
+                    <button class="welcome-btn" id="welcomeBtn">
+                        Click for a Welcome Message
+                    </button>
+                    
+                    <!-- Alert message (shown when button is clicked) -->
+                    <div class="alert-message" id="alertMessage">
+                        🎉 Welcome to our school! We're excited to have you here.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="container">
+                <h2>About Our School</h2>
+                <div class="about-content">
+                    <p>
+                        Excel Academy is a leading educational institution committed to providing high-quality 
+                        education and fostering the intellectual, social, and personal development of our students. 
+                        With experienced faculty, modern facilities, and a student-centered approach to learning, 
+                        we strive to nurture curious minds and prepare our students for success in their future endeavors.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        Our school believes in creating an inclusive environment where every student is valued and 
+                        encouraged to achieve their full potential. We emphasize critical thinking, creativity, and 
+                        collaboration to equip our students with the skills they need for the 21st century.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COURSES SECTION -->
+        <section id="courses">
+            <div class="container">
+                <h2>Our Courses</h2>
+                
+                <!-- Courses container using CSS Grid -->
+                <div class="courses-container">
+                    <!-- Course 1: Mathematics -->
+                    <div class="course-card">
+                        <h3>🔢 Mathematics</h3>
+                        <p>
+                            Master fundamental mathematical concepts including algebra, geometry, and calculus. 
+                            Develop problem-solving skills through practical applications.
+                        </p>
+                    </div>
+
+                    <!-- Course 2: English -->
+                    <div class="course-card">
+                        <h3>📖 English Literature</h3>
+                        <p>
+                            Explore the world of literature, enhance your writing skills, and develop critical 
+                            thinking through analysis of classic and contemporary texts.
+                        </p>
+                    </div>
+
+                    <!-- Course 3: Science -->
+                    <div class="course-card">
+                        <h3>🔬 Science</h3>
+                        <p>
+                            Discover the wonders of physics, chemistry, and biology through hands-on experiments 
+                            and interactive learning experiences.
+                        </p>
+                    </div>
+
+                    <!-- Course 4: Computer Science -->
+                    <div class="course-card">
+                        <h3>💻 Computer Science</h3>
+                        <p>
+                            Learn programming, web development, and digital literacy. Build real-world projects 
+                            and prepare for technology careers.
+                        </p>
+                    </div>
+
+                    <!-- Course 5: History -->
+                    <div class="course-card">
+                        <h3>📜 History</h3>
+                        <p>
+                            Understand the events and forces that shaped our world. Develop historical thinking 
+                            skills and cultural awareness.
+                        </p>
+                    </div>
+
+                    <!-- Course 6: Art & Design -->
+                    <div class="course-card">
+                        <h3>🎨 Art & Design</h3>
+                        <p>
+                            Express your creativity through various artistic mediums. Learn design principles 
+                            and develop your unique artistic voice.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <div class="container">
+                <h2>Contact Us</h2>
+                
+                <!-- Contact form -->
+                <form class="contact-form" id="contactForm">
+                    <!-- Success message (shown after successful form submission) -->
+                    <div class="success-message" id="successMessage">
+                        ✓ Thank you! Your message has been sent successfully. We'll get back to you soon.
+                    </div>
+
+                    <!-- Name field -->
+                    <div class="form-group">
+                        <label for="name">Full Name:</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <!-- Error message for name field -->
+                        <div class="error-message" id="nameError">
+                            Please enter your name
+                        </div>
+                    </div>
+
+                    <!-- Email field -->
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                        <!-- Error message for email field -->
+                        <div class="error-message" id="emailError">
+                            Please enter a valid email address
+                        </div>
+                    </div>
+
+                    <!-- Message field -->
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            placeholder="Enter your message here..."
+                            required
+                        ></textarea>
+                        <!-- Error message for message field -->
+                        <div class="error-message" id="messageError">
+                            Please enter your message
+                        </div>
+                    </div>
+
+                    <!-- Submit button -->
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Excel Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERNAL JAVASCRIPT ==================== -->
+    <script>
+        // ==================== MOBILE MENU FUNCTIONALITY ====================
+        
+        // Get references to menu button and navigation menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        // Toggle menu visibility when hamburger button is clicked
+        menuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when a navigation link is clicked
+        // This improves mobile user experience
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ==================== WELCOME BUTTON FUNCTIONALITY ====================
+        
+        // Get reference to welcome button and alert message
+        const welcomeBtn = document.getElementById('welcomeBtn');
+        const alertMessage = document.getElementById('alertMessage');
+
+        // Toggle alert message display when welcome button is clicked
+        welcomeBtn.addEventListener('click', function() {
+            // Toggle display of alert message
+            if (alertMessage.style.display === 'none' || alertMessage.style.display === '') {
+                alertMessage.style.display = 'block';
+                // Optional: Auto-hide message after 3 seconds
+                setTimeout(function() {
+                    alertMessage.style.display = 'none';
+                }, 3000);
+            } else {
+                alertMessage.style.display = 'none';
+            }
+        });
+
+        // ==================== CONTACT FORM VALIDATION ====================
+        
+        // Get references to form, fields, and error messages
+        const contactForm = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        const successMessage = document.getElementById('successMessage');
+        
+        // Function to validate email format using regex pattern
+        function isValidEmail(email) {
+            // Regular expression pattern for email validation
+            // This checks for basic email format: something@something.something
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+
+        // Function to hide all error messages
+        function hideAllErrors() {
+            document.getElementById('nameError').style.display = 'none';
+            document.getElementById('emailError').style.display = 'none';
+            document.getElementById('messageError').style.display = 'none';
+        }
+
+        // Function to validate form fields
+        function validateForm() {
+            // Hide all error messages first
+            hideAllErrors();
+
+            // Initialize flag to track if form is valid
+            let isValid = true;
+
+            // Validate name field (check if not empty)
+            if (nameInput.value.trim() === '') {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate email field (check if not empty and valid email format)
+            if (emailInput.value.trim() === '') {
+                document.getElementById('emailError').style.display = 'block';
+                emailInput.value = '';
+                isValid = false;
+            } else if (!isValidEmail(emailInput.value)) {
+                // Show custom error message for invalid email format
+                document.getElementById('emailError').textContent = 'Please enter a valid email address';
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate message field (check if not empty)
+            if (messageInput.value.trim() === '') {
+                document.getElementById('messageError').style.display = 'block';
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Add submit event listener to form
+        contactForm.addEventListener('submit', function(event) {
+            // Prevent default form submission behavior
+            event.preventDefault();
+
+            // Validate form
+            if (validateForm()) {
+                // If form is valid, show success message
+                successMessage.style.display = 'block';
+
+                // Optional: Clear form fields
+                contactForm.reset();
+
+                // Optional: Hide success message after 5 seconds
+                setTimeout(function() {
+                    successMessage.style.display = 'none';
+                }, 5000);
+
+                // In a real application, you would send the form data to a server here
+                console.log('Form submitted successfully with data:', {
+                    name: nameInput.value,
+                    email: emailInput.value,
+                    message: messageInput.value
+                });
+            } else {
+                // If form is invalid, scroll to show error messages
+                contactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Hide success message if it was showing
+                successMessage.style.display = 'none';
+            }
+        });
+
+        // ==================== SMOOTH SCROLLING FOR NAVIGATION LINKS ====================
+        
+        // Add smooth scroll behavior for navigation links (enhances UX)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                // Get the target section ID
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                // If target exists, scroll to it smoothly
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Log to console (for demonstration)
+        console.log('School website loaded successfully!');
+    </script>
+</body>
+</html>
